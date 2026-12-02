@@ -4,7 +4,7 @@
 
 ## Try it
 
-1. Open the hosted demo or run `python3 -m http.server 8791 --directory public`.
+1. Open the [hosted demo on Netlify](https://handoff-proof.netlify.app/) or run `python3 -m http.server 8791 --directory public`.
 2. Leave the fictional sample in place and click **Run semantic review**.
 3. Review the four dated notes. Confirm their check assignments individually with **Use as evidence**. The first is a verified recovery test, the next two disagree on service health, and the final one is an expired readiness report. The fifth note is context, not evidence.
 4. See the **NO-GO** decision and follow the note-ID links. Tick the human review statement to export the cited Markdown report. Exporting is separate from releasing a system.
@@ -22,6 +22,6 @@
 
 `npm test` runs offline logic tests. With Python Playwright and Chromium, `python test/browser-smoke.py` exercises the interaction from text to evidence and human-approved export on an HTTP server. `MODE=semantic` is the default; `MODE=rules` or `MODE=fallback` can verify the alternative paths.
 
-The Netlify publish directory is `public`. No server-side runtime, build command or environment variable is required. Screenshots are in `screenshots`.
+The Netlify publish directory is `public`. No server-side runtime, build command or environment variable is required. Screenshots are included in the archive attached to the Devpost entry. See the [Devpost project](https://devpost.com/software/handoff-proof) for the video and demo.
 
 The application and fictional sample were assembled on December 2, 2026 with Astra assistance. Open-source dependencies and model authors retain credit under their respective licenses. The fictional notes do not come from an employer or a real environment.
