@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="Turn passdown notes into a cited, reviewable handoff. Local semantic matching, no account required."><meta name="theme-color" content="#11183a"><title>Handoff Proof · Evidence before sign-off</title><link rel="icon" href="/mark.svg" type="image/svg+xml"><link rel="stylesheet" href="/style.css"></head>
+<body><header class="top"><div class="frame bar"><a class="brand" href="/" aria-label="Handoff Proof home"><img src="/mark.svg" width="36" height="36" alt=""> <span>Handoff Proof</span></a><span class="tag"><i></i> Browser-local review</span></div></header>
+<main class="frame">
+<section class="hero"><p class="eyebrow"><span>01</span> OPERATIONS HANDOFF WORKBENCH</p><h1>Evidence before<br><em>sign-off.</em></h1><p class="lead">Turn shift notes into a handoff you can defend. Match evidence, surface disagreements, and approve a cited report.</p><div class="pills"><span>Source-level citations</span><span>No account</span><span>Notes stay in the tab</span></div></section>
+<div class="workflow"><span><b>1</b> Add notes</span><span><b>2</b> Verify matches</span><span><b>3</b> Approve & export</span></div>
+<div class="columns"><section class="pane">
+<div class="section-top"><div><p class="kicker">01 / INPUT</p><h2>Shift notes</h2></div><button id="sample" class="quiet" type="button">Load example</button></div>
+<label for="notes" class="sr">English passdown notes</label><textarea id="notes" rows="9" maxlength="8000" spellcheck="false" placeholder="Add one note per line. Use fictional information."></textarea>
+<div class="input-footer"><label for="asof">Review time (UTC)</label><input id="asof" type="datetime-local"></div>
+<details id="format"><summary>Accepted note format and evidence policy</summary><p>One note per line. For reviewable evidence, use <code>YYYY-MM-DD HH:MM | owner @ source | PASS: Note</code>. Supported labels are PASS, FAIL, PENDING, BLOCKING and NOTE. Plain text remains context only.</p><dl id="policy"></dl></details>
+<p class="hint">Use only fictional notes. The model weights download on the first semantic review (~23 MB), but the notes stay in this tab.</p>
+<div class="actions"><button id="semantic" type="button" class="primary">Run semantic review <span aria-hidden="true">→</span></button><button id="rules" type="button" class="quiet">Use keyword rules</button></div>
+<p id="processing" class="hint status-line" role="status" aria-live="polite"></p>
+</section>
+<section class="pane report" aria-labelledby="report-title">
+<div class="section-top"><div><p class="kicker">02 / DECISION</p><h2 id="report-title">Evidence report</h2></div><span class="badge" id="verdict">AWAITING NOTES</span></div>
+<p class="hint" id="mode">Semantic matching suggests a check. Only explicitly verified source notes can support a verdict.</p>
+<div id="checks" class="checks"><div class="placeholder"><span aria-hidden="true">◈</span><strong>Nothing to review yet</strong><p>Run a review to see the three readiness checks, linked notes, and what still needs human attention.</p></div></div>
+<div id="findings"></div>
+<div id="review-actions" hidden><label class="approval"><input type="checkbox" id="approve"><span>I reviewed the cited evidence and approve exporting this handoff. This does not authorize a release.</span></label>
+<button id="export" class="primary" type="button" disabled>Download reviewed report</button></div>
+</section></div>
+<section class="pane evidence" id="review-panel" hidden aria-labelledby="review-title"><div class="section-top"><div><p class="kicker">03 / TRACE</p><h2 id="review-title">Review source notes</h2></div><span class="hint" id="unresolved"></span></div><p class="hint">Correct each suggested match and tick “Use as evidence” only after checking the note and its source. Unchecked or undated notes remain unresolved.</p><div id="rows"></div></section>
+</main><footer><div class="frame bar"><span>Handoff Proof · Synthetic demo · Built with Astra assistance</span><span><a href="https://huggingface.co/Xenova/all-MiniLM-L6-v2" rel="noopener noreferrer">MiniLM model</a> · <a href="https://huggingface.co/docs/transformers.js/" rel="noopener noreferrer">Transformers.js</a></span></div></footer>
+<script type="module" src="/app.mjs"></script>
+</body></html>
